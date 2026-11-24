@@ -2,7 +2,10 @@
   "name": "korcontrol/craft-classy",
   "description": "Twig helpers inspired by https://github.com/JedWatson/classnames",
   "type": "craft-plugin",
-  "keywords": ["twig", "css"],
+  "keywords": [
+    "twig",
+    "css"
+  ],
   "license": "MIT",
   "authors": [
     {
@@ -17,7 +20,8 @@
     "docs": "https://github.com/korcontrol/craft-classy/blob/main/README.md"
   },
   "require": {
-    "craftcms/cms": "^5.0.0"
+    "php": "^8.4",
+    "craftcms/cms": "^6.0.0-beta.1"
   },
   "autoload": {
     "psr-4": {
@@ -26,17 +30,14 @@
   },
   "extra": {
     "name": "Classy",
-    "handle": "classy"
+    "handle": "classy",
+    "class": "korcontrol\\classy\\Plugin"
   },
   "config": {
     "allow-plugins": {
-      "yiisoft/yii2-composer": true,
       "craftcms/plugin-installer": true
     }
   },
   "minimum-stability": "dev",
-  "prefer-stable": true,
-  "require-dev": {
-    "craftcms/rector": "dev-main"
-  }
+  "prefer-stable": true
 }

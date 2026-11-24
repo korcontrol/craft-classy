@@ -1,15 +1,17 @@
 <?php
 
+declare(strict_types=1);
+
 namespace korcontrol\classy;
 
+use CraftCms\Cms\Support\Html;
+use Illuminate\Support\Facades\Log;
+use InvalidArgumentException;
 use Twig;
-use yii\base\InvalidArgumentException;
-use craft\helpers\Html;
-use Craft;
 
 class Extension extends \Twig\Extension\AbstractExtension
 {
-    public function getFilters()
+    public function getFilters(): array
     {
         return [
             new Twig\TwigFilter(
@@ -20,7 +22,7 @@ class Extension extends \Twig\Extension\AbstractExtension
         ];
     }
 
-    public function getFunctions()
+    public function getFunctions(): array
     {
         return [new Twig\TwigFunction("class", [$this, "classFunction"])];
     }
@@ -117,7 +119,7 @@ class Extension extends \Twig\Extension\AbstractExtension
             }
             return $newTag;
         } catch (InvalidArgumentException $e) {
-            Craft::info($e->getMessage(), __METHOD__);
+            Log::info($e->getMessage(), ['method' => __METHOD__]);
             return $tag;
         }
     }
@@ -155,7 +157,7 @@ class Extension extends \Twig\Extension\AbstractExtension
         try {
             return implode(" ", self::modifyClasses([], func_get_args()));
         } catch (InvalidArgumentException $e) {
-            Craft::info($e->getMessage(), __METHOD__);
+            Log::info($e->getMessage(), ['method' => __METHOD__]);
             return "";
         }
     }

@@ -1,17 +1,19 @@
 <?php
 
+declare(strict_types=1);
+
 namespace korcontrol\classy;
 
-use Craft;
+use CraftCms\Cms\Plugin\Plugin as BasePlugin;
+use CraftCms\Cms\Twig\Twig;
+use CraftCms\Cms\View\TemplateMode;
 
-class Plugin extends \craft\base\Plugin
+class Plugin extends BasePlugin
 {
-    public function init()
+    public function boot(Twig $twig): void
     {
-        parent::init();
-
-        if (Craft::$app->request->getIsSiteRequest()) {
-            Craft::$app->view->registerTwigExtension(new Extension());
-        }
+        // Craft 5 registered the extension on site requests only. Site template mode covers those,
+        // plus site templates rendered from the console or queue (such as emails).
+        $twig->registerExtension(new Extension(), TemplateMode::Site);
     }
 }
